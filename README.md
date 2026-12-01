@@ -1,3 +1,33 @@
+**Oriel turns your CYD into a little information window for your desk**, available in 7 languages: English, Chinese, German, French, Japanese, Korean and Spanish.
+
+No modifications needed: flash a stock CYD right from Chrome, and you get:
+
+- **World clock**: up to 12 time zones, with custom colours and display styles
+- **Weather and air quality** for up to 3 cities
+- **Bitcoin prices** and customizable **stock tickers** across 8 global markets
+- **Calendar** with Chinese lunar dates and solar terms, plus up to 3 online calendar subscriptions
+- **Alarms** and a **Pomodoro timer**
+- **Internet radio** (connect a small speaker for sound)
+- **SD card extras**: play your music, browse your photos and read your e-books
+- **TOTP authenticator** for two-factor codes, encrypted with your PIN
+
+Switch off any module you don't need with one tap. Oriel works in landscape or portrait.
+
+Everyday settings can be changed right on the screen, and the web console on your phone or computer offers even more options. All data comes from public sources, so you won't need any API keys. Once it's online, Oriel sets your time zone and city automatically from your IP. Just plug it in and go.    
+
+[Oriel website](https://caoshijun.github.io/oriel/)  
+[web flash](https://caoshijun.github.io/oriel/install/index.html)
+
+<img width="1280" height="960" alt="oriel-menu-20261128-172403@4x" src="https://github.com/user-attachments/assets/0a49b986-8535-4932-8d0a-7cff745fadeb" />
+<img width="1280" height="960" alt="oriel-page-0-20261128-172333@4x" src="https://github.com/user-attachments/assets/cbf10fb1-7f70-4a5e-8845-08cb0857775b" />
+<img width="1280" height="960" alt="oriel-page-6-20261128-173053@4x" src="https://github.com/user-attachments/assets/f4bbe137-e33a-47f6-a773-174976381d21" />
+<img width="1050" height="912" alt="system_eng" src="https://github.com/user-attachments/assets/203525d9-5445-483f-a795-7ecd481fd6ed" />
+
+
+
+
+
+
 # Oriel Arduino 显示与配置系统
 
 ## 固件与构建（v3.1.0 起）
