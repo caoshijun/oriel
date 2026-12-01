@@ -1,0 +1,9 @@
+#pragma once
+// Public synthetic fixture generated with browser SJCL; contains no user data.
+inline bool cryptoSelfTest(){
+ uint8_t saltTest[16],ivTest[12],tagTest[16],keyTest[32]={},wanted[32],verifyTest[32];
+ unhex("000102030405060708090a0b0c0d0e0f",saltTest,16);unhex("101112131415161718191a1b",ivTest,12);unhex("3dac5293daae92d4a89c11a32b3e5ed5",tagTest,16);unhex("437dbb1231a338815f7e94db9542b7c5eb954b190b236a5e185740e4f267329d",wanted,32);
+ mbedtls_md_context_t ctx;mbedtls_md_init(&ctx);int e=mbedtls_md_setup(&ctx,mbedtls_md_info_from_type(MBEDTLS_MD_SHA256),1);if(!e)e=mbedtls_pkcs5_pbkdf2_hmac(&ctx,(const uint8_t*)"123456",6,saltTest,16,ITERATIONS,32,keyTest);mbedtls_md_free(&ctx);bool ok=!e&&equal(keyTest,wanted,32);
+ const char*label="Oriel MFA management v1";hmac(1,keyTest,32,(const uint8_t*)label,strlen(label),verifyTest);unhex("6fb8b51c2ef9ba9ba2d33afb9741ae6c6fe2a635188a54c08416242b387bbcd4",wanted,32);ok=ok&&equal(verifyTest,wanted,32);
+ uint8_t cipherTest[41],plainTest[41];unhex("4cc21dcbd83eb9eafe0004a0505575a452b448445e3a08c4fbf95bbda9627a2a913164062c90115093",cipherTest,41);mbedtls_gcm_context g;mbedtls_gcm_init(&g);e=mbedtls_gcm_setkey(&g,MBEDTLS_CIPHER_ID_AES,keyTest,256);if(!e)e=mbedtls_gcm_auth_decrypt(&g,41,ivTest,12,nullptr,0,tagTest,16,cipherTest,plainTest);mbedtls_gcm_free(&g);ok=ok&&!e&&!memcmp(plainTest,"Oriel public crypto interoperability test",41);wipe(keyTest,32);wipe(plainTest,41);const char *testKeys[]={"12345678901234567890","12345678901234567890123456789012","1234567890123456789012345678901234567890123456789012345678901234"};const char *answers[]={"94287082","46119246","90693936"};for(int a=0;a<3;++a){char code[9];ok=ok&&totp::code((const uint8_t*)testKeys[a],strlen(testKeys[a]),59,30,8,a,hmac,code)&&!strcmp(code,answers[a]);}return ok;
+}
